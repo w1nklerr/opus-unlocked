@@ -1,0 +1,17 @@
+{
+  "description": "opus-unlocked: stop whole-file reads of very large files and point to a cheaper read",
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Read|Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"${CLAUDE_PLUGIN_ROOT}/hooks/read_guard.py\"",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  }
+}
